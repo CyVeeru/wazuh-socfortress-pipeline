@@ -1,0 +1,17 @@
+<group name="custom_rules,">
+  <!-- Custom Rule: Alert on specific user login -->
+  <rule id="100001" level="5">
+    <if_sid>5715</if_sid>
+    <match>root</match>
+    <description>Custom Alert: Root user successfully logged in.</description>
+    <group>authentication_success,pci_dss_10.2.5,</group>
+  </rule>
+
+  <!-- Custom Rule: Detect multiple failed logins from the same IP -->
+  <rule id="100002" level="10" frequency="5" timeframe="120">
+    <if_matched_sid>5716</if_matched_sid>
+    <same_source_ip />
+    <description>Custom Alert: Multiple failed login attempts from same IP.</description>
+    <group>authentication_failed,pci_dss_10.2.4,pci_dss_11.4,</group>
+  </rule>
+</group>
